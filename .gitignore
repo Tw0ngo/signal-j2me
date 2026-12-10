@@ -1,0 +1,10 @@
+# dependencies and build output
+node_modules/
+midlet/lib/
+midlet/build/
+midlet/dist/
+# secrets and personal deploy scripts
+.env
+*.key
+local/
+*.tmp

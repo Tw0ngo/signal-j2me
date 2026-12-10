@@ -1,0 +1,10 @@
+# Public TCP port for the app's "Persistent connection" setting, forwarded to j2me.js (J2ME_TCP_PORT).
+# Installed by install-vps-socket.sh.
+[Unit]
+Description=SignalME persistent connection (public socket)
+
+[Socket]
+ListenStream=8084
+
+[Install]
+WantedBy=sockets.target

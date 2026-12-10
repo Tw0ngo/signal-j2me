@@ -1,0 +1,13 @@
+# Forwards the public socket to j2me.js. install-vps-socket.sh replaces J2ME_TARGET with host:port.
+[Unit]
+Description=SignalME persistent connection forward to J2ME_TARGET
+Requires=signal-j2me-tcp.socket
+After=network-online.target
+
+[Service]
+ExecStart=/lib/systemd/systemd-socket-proxyd --connections-max=8 J2ME_TARGET
+DynamicUser=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes

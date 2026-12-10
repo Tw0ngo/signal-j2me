@@ -1,0 +1,17 @@
+{
+  "name": "signalme-server",
+  "version": "1.5.0",
+  "description": "Bridge between Signal (via signal-cli) and the SignalME Java ME client",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "sharp": "^0.34.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "GPL-3.0-only"
+}

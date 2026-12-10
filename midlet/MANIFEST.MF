@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+MIDlet-Name: SignalME
+MIDlet-Vendor: twongo
+MIDlet-Version: @VERSION@
+MIDlet-Description: Signal client for MIDP 2.0 phones
+MIDlet-Icon: /icon.png
+MIDlet-1: SignalME, /icon.png, SignalME
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1
+MIDlet-Permissions-Opt: javax.microedition.io.Connector.http, javax.microedition.io.Connector.socket, javax.microedition.io.Connector.file.read, javax.microedition.media.control.VideoControl.getSnapshot

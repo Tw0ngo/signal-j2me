@@ -1,0 +1,42 @@
+# Example: a public VPS in front of the SignalME server at home (reached over a VPN such as Tailscale/WireGuard).
+# Replace signal.example.org with your domain and 100.64.0.10 with the address j2me.js listens on (J2ME_HOST).
+#
+# Plain http is on purpose: old phones can't do modern TLS. The app encrypts and authenticates
+# the API payload itself (see server/j2me.js), so nothing readable travels in the clear.
+http://signal.example.org, https://signal.example.org {
+	header -Server
+	redir / /app/
+	redir /app /app/
+	# photo downloads for the phone's browser (short-lived token links handed out by the app)
+	handle /j2me/f/* {
+		@get method GET HEAD
+		handle @get {
+			reverse_proxy 100.64.0.10:8083
+		}
+		respond 405
+	}
+	# the encrypted API
+	handle /j2me {
+		@post method POST
+		handle @post {
+			request_body {
+				max_size 32KB
+			}
+			reverse_proxy 100.64.0.10:8083
+		}
+		respond 405
+	}
+	# MIDlet download: put SignalME.jad, SignalME.jar and index.html into /var/www/signalme
+	handle_path /app/* {
+		root * /var/www/signalme
+		header Cache-Control no-cache
+		@jad path *.jad
+		header @jad Content-Type text/vnd.sun.j2me.app-descriptor
+		@jar path *.jar
+		header @jar Content-Type application/java-archive
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}
